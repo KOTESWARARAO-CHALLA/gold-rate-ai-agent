@@ -34,6 +34,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:20px}
 <div class="hero">
   <h1>Today’s gold price in Hyderabad</h1>
   <div>Check 22K and 24K rates and get a copy in your Gmail inbox.</div>
+  <div>This is genered by an n8n workflow  with an AI agent.</div>
 </div>
 
 <main>
@@ -126,6 +127,7 @@ $('form').addEventListener('submit', async e => {
       add(box, 'small', '1 gram: ' + money(r.price_1g) + '. Change (10 g): ' + money(r.change_10g));
     });
     $('status').textContent = data.city + ', ' + data.price_date;
+    <div>This is genered by an n8n workflow  with an AI agent.</div>
     $('meta').textContent = 'Source: ' + "www.5paisa.com";
   } catch (err) {
     $('status').textContent = 'Could not get prices: ' + err.message + '. Check that the n8n workflow is listening or published.';
