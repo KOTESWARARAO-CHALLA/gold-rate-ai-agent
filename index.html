@@ -1,140 +1,1222 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hyderabad Gold Rate</title>
-<link rel="icon" type="image/png" href="coin.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092c25">
+
+<title>KR Gold Rates | Hyderabad</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{color-scheme:light;--bg:#f4f6f5;--card:#fff;--ink:#17221f;--muted:#5d6b66;--line:#d9e0dd;--brand:#0f3d34;--gold:#b8901f;--warn:#8a4b00}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1614;--card:#18221f;--ink:#e8efec;--muted:#9caba5;--line:#2c3a36;--brand:#0f3d34;--gold:#e0bb52;--warn:#ffbe6b}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
-header,.hero{background:var(--brand);color:#fff;padding:18px max(20px,calc(50% - 480px))}
-header{font-weight:700;border-bottom:1px solid #ffffff22}
-.hero{padding-top:40px;padding-bottom:48px;border-bottom:4px solid var(--gold)}
-h1{font:700 clamp(30px,5vw,46px)/1.15 Georgia,serif;margin:0 0 8px}
-main{max-width:1000px;margin:auto;padding:28px 20px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}
-section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px}
-h2{font-size:19px;margin:0 0 14px}
-label{display:block;font-size:14px;margin-bottom:14px}
-input[type=email],select{display:block;width:100%;margin-top:4px;padding:11px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}
-.checks{display:flex;gap:20px}
-button{width:100%;padding:13px;font:700 16px system-ui,sans-serif;background:var(--gold);color:#14201c;border:0;border-radius:6px;cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}
-.rate{border-bottom:1px solid var(--line);padding:14px 0}
-.price{font:700 34px Georgia,serif;color:var(--gold)}
-small,.muted{color:var(--muted)}
-#note{color:var(--warn)}
-footer{text-align:center;font-size:13px;color:var(--muted);padding:20px}
+:root {
+  --green: #092c25;
+  --green-light: #104638;
+  --gold: #c9a44c;
+  --gold-light: #ead59a;
+  --bg: #f5f6f2;
+  --white: #ffffff;
+  --ink: #17251f;
+  --muted: #829088;
+  --border: #e8ece7;
+  --success: #16845c;
+  --danger: #c34c4c;
+  --shadow: 0 12px 35px rgba(14,45,34,.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1200px;
+  width: calc(100% - 48px);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  background: var(--green);
+  color: white;
+  padding: 17px 0;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -.5px;
+}
+
+.brand-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#f2d68c,#b58a30);
+  color: #18372b;
+  font-size: 22px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #d6e4dc;
+  font-size: 13px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #64d6a2;
+  box-shadow: 0 0 10px #64d6a2;
+}
+
+/* HERO */
+
+.hero {
+  background:
+    radial-gradient(ellipse at 85% 10%,rgba(201,164,76,.18),transparent 38%),
+    linear-gradient(120deg,#092c25,#104638);
+  color: white;
+  padding: 65px 0 75px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "₹";
+  position: absolute;
+  right: 9%;
+  top: -70px;
+  font-family: Georgia,serif;
+  font-size: 330px;
+  font-weight: bold;
+  color: rgba(255,255,255,.035);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.eyebrow {
+  color: var(--gold-light);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 19px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(38px,5.5vw,65px);
+  line-height: 1.12;
+  font-weight: 600;
+  margin-bottom: 17px;
+}
+
+.hero h1 span {
+  color: var(--gold-light);
+}
+
+.hero p {
+  color: #c7d7d0;
+  max-width: 530px;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  font-size: 12px;
+  color: #d3e1da;
+}
+
+.hero-tag {
+  border: 1px solid #ffffff30;
+  padding: 7px 12px;
+  border-radius: 30px;
+}
+
+/* MAIN */
+
+main {
+  padding: 35px 0 55px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 19px;
+  gap: 15px;
+}
+
+.section-heading h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1.3fr .85fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 27px;
+}
+
+.panel-title {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.panel-description {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+/* RATE CARDS */
+
+.rate-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+
+.rate-card {
+  background: linear-gradient(145deg,#fffdf7,#faf8ef);
+  border: 1px solid #eee8d6;
+  padding: 24px 20px;
+  border-radius: 15px;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  animation: appear .5s ease both;
+}
+
+.rate-card::after {
+  content: "✦";
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  font-size: 30px;
+  color: #d8bd75;
+  opacity: .3;
+}
+
+.purity-label {
+  color: #806b36;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.rate-price {
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(23px,3vw,34px);
+  font-weight: 700;
+  color: #8d6b22;
+  margin: 14px 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.rate-unit {
+  font-size: 11px;
+  color: #8d9287;
+}
+
+.rate-divider {
+  border: 0;
+  border-top: 1px solid #ece6d5;
+  margin: 17px 0 12px;
+}
+
+.rate-detail {
+  font-size: 12px;
+  color: #59645b;
+  line-height: 2;
+}
+
+.rate-change {
+  font-weight: 700;
+}
+
+.change-up {
+  color: #16845c;
+}
+
+.change-down {
+  color: #c34c4c;
+}
+
+.empty-state {
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--muted);
+  padding: 20px;
+}
+
+.empty-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: #f8f3e6;
+  color: var(--gold);
+  font-size: 29px;
+  margin-bottom: 16px;
+}
+
+.empty-state strong {
+  color: var(--ink);
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+/* FORM */
+
+.form-panel {
+  background: var(--white);
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.field select,
+.field input {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #fafbf9;
+  color: var(--ink);
+  padding: 13px 14px;
+  border-radius: 9px;
+  outline: none;
+  transition: .2s;
+}
+
+.field select:focus,
+.field input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,164,76,.13);
+}
+
+.field input::placeholder {
+  color: #a4ada7;
+}
+
+.purity-options {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+}
+
+.purity-option {
+  position: relative;
+}
+
+.purity-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.purity-option label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px 8px;
+  cursor: pointer;
+  color: #66736b;
+  background: #fafbf9;
+  transition: .2s;
+  margin: 0;
+}
+
+.purity-option label::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid #b6c0b8;
+  border-radius: 4px;
+}
+
+.purity-option input:checked + label {
+  border-color: var(--gold);
+  background: #fcf8eb;
+  color: #80631d;
+}
+
+.purity-option input:checked + label::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  border-color: var(--gold);
+  color: white;
+  font-size: 11px;
+}
+
+.purity-option input:focus-visible + label {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* BUTTON */
+
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(110deg,#c8a04a,#e0c477);
+  color: #173328;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 7px 18px rgba(184,144,31,.18);
+  transition: .25s;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(184,144,31,.25);
+}
+
+.submit-btn:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.form-note {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 15px;
+  line-height: 1.7;
+}
+
+/* STATUS */
+
+.status-box {
+  margin-top: 20px;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 12px;
+  line-height: 1.7;
+  display: none;
+}
+
+.status-box.visible {
+  display: block;
+  animation: appear .3s ease;
+}
+
+.status-loading {
+  background: #f5f2e9;
+  color: #85651f;
+}
+
+.status-success {
+  background: #eaf6ef;
+  color: #176d49;
+}
+
+.status-error {
+  background: #fff0ef;
+  color: #a83c3c;
+}
+
+.status-info {
+  background: #edf3f8;
+  color: #41627c;
+}
+
+.spinner {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #d7c58e;
+  border-top-color: #8c6c24;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* META */
+
+.meta-row {
+  margin-top: 17px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.meta-row span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.trust-note {
+  margin-top: 22px;
+  background: #f0f3ef;
+  border-radius: 11px;
+  padding: 14px 16px;
+  color: #65736a;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--green);
+  color: #d1ded7;
+  padding: 30px 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  font-weight: 800;
+  color: white;
+  font-size: 15px;
+}
+
+.footer-content p {
+  font-size: 11px;
+  color: #aebfb5;
+  margin-top: 5px;
+}
+
+.footer-right {
+  font-size: 11px;
+  color: #aebfb5;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 48px 0 55px;
+  }
+}
+
+@media(max-width:480px) {
+  .container {
+    width: calc(100% - 30px);
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .hero::after {
+    right: -60px;
+    font-size: 220px;
+  }
+
+  .panel {
+    padding: 20px 16px;
+  }
+
+  .rate-grid {
+    gap: 10px;
+  }
+
+  .rate-card {
+    padding: 18px 12px;
+  }
+
+  .rate-price {
+    font-size: 23px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
+
 <body>
-<header>KR Gold Rates</header>
-<div class="hero">
-  <h1>Today’s gold price in Hyderabad</h1>
-  <div>Check 22K and 24K rates and get a copy in your Gmail inbox.</div>
-  <div>Gold Prices are generated by an n8n workflow with an AI agent.</div>
-</div>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+  <div class="container nav-content">
+
+    <div class="brand">
+      <div class="brand-icon">₹</div>
+      KR GOLD RATES
+    </div>
+
+    <div class="nav-right">
+      <span class="live-dot"></span>
+      AI POWERED
+    </div>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="container hero-content">
+
+    <div class="eyebrow">Precious Metals · India</div>
+
+    <h1>
+      Gold rates,<br>
+      <span>with clarity.</span>
+    </h1>
+
+    <p>
+      Stay informed with the latest 22K and 24K gold prices
+      in Hyderabad. Get verified market information delivered
+      directly to your Gmail inbox.
+    </p>
+
+    <div class="hero-bottom">
+      <span class="hero-tag">✦ AI Agent Powered</span>
+      <span class="hero-tag">India · Hyderabad</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAIN -->
 
 <main>
-  <section>
-    <h2>Request rates</h2>
-    <form id="form">
-      <label>City
-        <select id="city"><option>Hyderabad</option></select>
-      </label>
-      <div class="checks">
-        <label><input type="checkbox" name="purity" value="22K" checked> 22K</label>
-        <label><input type="checkbox" name="purity" value="24K" checked> 24K</label>
-      </div>
-      <label>Email address
-        <input type="email" id="email" required placeholder="you@example.com">
-      </label>
-      <button id="btn">Get today’s price</button>
-    </form>
-  </section>
+<div class="container">
 
-  <section aria-live="polite">
-    <h2>Rates per 10 grams</h2>
-    <p id="status" class="muted">Submit the form to see the latest rates.</p>
-    <p id="note"></p>
-    <div id="rates"></div>
-    <p><small id="meta"></small></p>
-  </section>
+  <div class="section-heading">
+    <div>
+      <h2>Gold price dashboard</h2>
+      <p>Market information for Hyderabad</p>
+    </div>
+  </div>
+
+  <div class="dashboard">
+
+    <!-- RATE PANEL -->
+
+    <section class="panel">
+
+      <div class="panel-title">Today's market rates</div>
+      <div class="panel-description">
+        Gold prices are displayed per 10 grams.
+      </div>
+
+      <div id="rates" class="rate-grid">
+
+        <div class="empty-state" style="grid-column:1/-1">
+          <div class="empty-icon">₹</div>
+          <strong>Ready to discover today's gold rates?</strong>
+          <p>Submit your request to retrieve the latest market prices.</p>
+        </div>
+
+      </div>
+
+      <div id="status" class="status-box" role="status" aria-live="polite"></div>
+
+      <div class="meta-row">
+        <span>📍 <span id="location">Hyderabad, India</span></span>
+        <span>🗓 <span id="priceDate">Awaiting data</span></span>
+      </div>
+
+      <div class="meta-row">
+        <span>Source: <span id="source">Awaiting response</span></span>
+      </div>
+
+      <div class="trust-note">
+        <strong>Important:</strong> Prices are indicative and
+        may exclude GST, making charges and other applicable costs.
+        Verify the final price with your jeweller before purchasing.
+      </div>
+
+    </section>
+
+    <!-- REQUEST PANEL -->
+
+    <section class="panel form-panel">
+
+      <div class="panel-title">Get gold prices</div>
+
+      <div class="panel-description">
+        Request the latest rates and receive them in your email.
+      </div>
+
+      <form id="form">
+
+        <div class="field">
+          <label for="city">SELECT CITY</label>
+          <select id="city" required>
+            <option value="Hyderabad">Hyderabad</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>SELECT GOLD PURITY</label>
+
+          <div class="purity-options">
+
+            <div class="purity-option">
+              <input type="checkbox" id="22k"
+                     name="purity" value="22K" checked>
+              <label for="22k">22K Gold</label>
+            </div>
+
+            <div class="purity-option">
+              <input type="checkbox" id="24k"
+                     name="purity" value="24K" checked>
+              <label for="24k">24K Gold</label>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">EMAIL ADDRESS</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your Gmail address"
+            autocomplete="email"
+            required
+            maxlength="254"
+          >
+        </div>
+
+        <button type="submit" class="submit-btn" id="btn">
+          Get Today's Gold Price →
+        </button>
+
+        <p class="form-note">
+          Your request will be processed by our AI-powered
+          n8n workflow. The report will also be sent to your email.
+        </p>
+
+      </form>
+
+    </section>
+
+  </div>
+</div>
 </main>
-<footer>Prices are indicative and may exclude GST and making charges. Confirm with your jeweller.</footer>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container footer-content">
+
+    <div>
+      <div class="footer-brand">KR GOLD RATES</div>
+      <p>Intelligent gold price monitoring.</p>
+    </div>
+
+    <div class="footer-right">
+      © 2026 KR Gold Rates · Powered by AI & Automation
+    </div>
+
+  </div>
+</footer>
 
 <script>
-// Use /webhook-test/ while testing. After publishing the workflow, change it to /webhook/
-const WEBHOOK_URL = 'https://kragentflow.app.n8n.cloud/webhook/gold-price-request';
+
+// ======================================
+// CONFIGURATION
+// ======================================
+
+const WEBHOOK_URL =
+'https://kragentflow.app.n8n.cloud/webhook/gold-price-request';
 
 const $ = id => document.getElementById(id);
 
-function add(parent, tag, text, className) {
-  const el = document.createElement(tag);
-  el.textContent = text;
-  if (className) el.className = className;
-  parent.appendChild(el);
-  return el;
+
+// ======================================
+// HELPERS
+// ======================================
+
+function showStatus(message, type) {
+
+  const box = $('status');
+
+  box.className = 'status-box visible status-' + type;
+
+  box.textContent = message;
+
 }
 
-function money(v) {
-  if (v === null || v === undefined || v === 'not found') return 'N/A';
-  const n = Number(String(v).replace(/[^\d.-]/g, ''));
-  return Number.isFinite(n) ? '₹' + n.toLocaleString('en-IN') : String(v);
+function money(value) {
+
+  if (
+    value === null ||
+    value === undefined ||
+    value === 'not found' ||
+    value === ''
+  ) {
+    return 'N/A';
+  }
+
+  const number = Number(
+    String(value).replace(/[^\d.-]/g, '')
+  );
+
+  return Number.isFinite(number)
+    ? '₹' + number.toLocaleString('en-IN')
+    : String(value);
+
 }
 
-$('form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const purity = [...document.querySelectorAll('[name=purity]:checked')].map(c => c.value);
-  $('rates').textContent = $('note').textContent = $('meta').textContent = '';
-  if (!purity.length) { $('status').textContent = 'Select at least one purity.'; return; }
+function createElement(parent, tag, text, className) {
 
-  $('btn').disabled = true;
-  $('btn').textContent = 'Fetching…';
-  $('status').textContent = 'Getting prices. This can take up to a minute.';
+  const element = document.createElement(tag);
+
+  element.textContent = text;
+
+  if (className) {
+    element.className = className;
+  }
+
+  parent.appendChild(element);
+
+  return element;
+
+}
+
+
+// ======================================
+// RATE CARD RENDERING
+// ======================================
+
+function renderRates(rates, selectedPurities) {
+
+  const container = $('rates');
+
+  container.replaceChildren();
+
+  const filtered = rates.filter(rate =>
+    selectedPurities.includes(rate.purity)
+  );
+
+  if (!filtered.length) {
+
+    const empty = createElement(
+      container, 'div',
+      'No matching purity rates were returned.',
+      'empty-state'
+    );
+
+    empty.style.gridColumn = '1/-1';
+
+    return false;
+
+  }
+
+  filtered.forEach((rate, index) => {
+
+    const card = createElement(
+      container, 'div', '', 'rate-card'
+    );
+
+    card.style.animationDelay = (index * 100) + 'ms';
+
+    createElement(
+      card, 'div',
+      rate.purity + ' GOLD',
+      'purity-label'
+    );
+
+    createElement(
+      card, 'div',
+      money(rate.price_10g),
+      'rate-price'
+    );
+
+    createElement(
+      card, 'div',
+      'Per 10 grams',
+      'rate-unit'
+    );
+
+    const divider = document.createElement('hr');
+
+    divider.className = 'rate-divider';
+
+    card.appendChild(divider);
+
+    createElement(
+      card, 'div',
+      '1 Gram: ' + money(rate.price_1g),
+      'rate-detail'
+    );
+
+    const change = createElement(
+      card, 'div',
+      'Change (10g): ' + money(rate.change_10g),
+      'rate-detail rate-change'
+    );
+
+    if (rate.change_10g !== null &&
+        rate.change_10g !== undefined) {
+
+      const number = Number(
+        String(rate.change_10g).replace(/[^\d.-]/g, '')
+      );
+
+      if (Number.isFinite(number)) {
+
+        change.classList.add(
+          number > 0 ? 'change-up' :
+          number < 0 ? 'change-down' : ''
+        );
+
+      }
+
+    }
+
+  });
+
+  return true;
+
+}
+
+
+// ======================================
+// RESPONSE NORMALIZATION
+// ======================================
+
+function normalizeResponse(data) {
+
+  if (Array.isArray(data)) {
+
+    data = data[0];
+
+  }
+
+  if (data?.data) {
+
+    data = data.data;
+
+  }
+
+  if (data?.output) {
+
+    data = data.output;
+
+  }
+
+  if (typeof data === 'string') {
+
+    data = JSON.parse(data);
+
+  }
+
+  return data;
+
+}
+
+
+// ======================================
+// MAIN WEBHOOK REQUEST
+// ======================================
+
+$('form').addEventListener('submit', async event => {
+
+  event.preventDefault();
+
+  const purity = [
+    ...document.querySelectorAll(
+      '[name="purity"]:checked'
+    )
+  ].map(input => input.value);
+
+  const email = $('email').value.trim();
+
+  if (!purity.length) {
+
+    showStatus(
+      'Please select at least one gold purity.',
+      'error'
+    );
+
+    return;
+
+  }
+
+  if (!$('form').reportValidity()) {
+
+    return;
+
+  }
+
+  const button = $('btn');
+
+  button.disabled = true;
+
+  button.textContent = 'Fetching gold prices...';
+
+  $('rates').replaceChildren();
+
+  $('location').textContent = $('city').value;
+
+  $('priceDate').textContent = 'Fetching...';
+
+  $('source').textContent = 'Processing...';
+
+  showStatus(
+    '⏳ Your request is being processed. Our AI agent is collecting gold price information. Please wait...',
+    'loading'
+  );
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(
+    () => controller.abort(),
+    120000
+  );
 
   try {
-    const res = await fetch(WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        request: "Get today's gold price",
-        country: 'India',
-        city: $('city').value,
-        purity,
-        email: $('email').value
-      }),
-      signal: AbortSignal.timeout(120000)
-    });
-    if (!res.ok) throw new Error('Server returned ' + res.status);
 
-    let data = await res.json();
-    if (Array.isArray(data)) data = data[0];
-    if (data.data) data = data.data;
-    if (data.output) data = data.output;
-    if (typeof data === 'string') data = JSON.parse(data);
-    if (!data.rates?.length) throw new Error('No rates in the response');
+    const response = await fetch(WEBHOOK_URL, {
+
+      method: 'POST',
+
+      headers: {
+        'Content-Type': 'application/json'
+      },
+
+      body: JSON.stringify({
+
+        request: "Get today's gold price",
+
+        country: 'India',
+
+        city: $('city').value,
+
+        purity: purity,
+
+        email: email
+
+      }),
+
+      signal: controller.signal
+
+    });
+
+    if (!response.ok) {
+
+      throw new Error(
+        'Server returned HTTP ' + response.status
+      );
+
+    }
+
+    const rawData = await response.json();
+
+    const data = normalizeResponse(rawData);
+
+    if (!data || !Array.isArray(data.rates)) {
+
+      throw new Error(
+        'Invalid response received from the n8n workflow.'
+      );
+
+    }
 
     if (data.status !== 'success') {
-      $('note').textContent = 'These prices could not be verified (' + data.status + ').';
+
+      showStatus(
+        '⚠️ Rates could not be fully verified. Please check the source information before relying on these prices.',
+        'info'
+      );
+
+    } else {
+
+      showStatus(
+        '✓ Gold price request completed successfully.',
+        'success'
+      );
+
     }
-    data.rates.filter(r => purity.includes(r.purity)).forEach(r => {
-      const box = add($('rates'), 'div', '', 'rate');
-      add(box, 'div', r.purity + ' gold');
-      add(box, 'div', money(r.price_10g), 'price');
-      add(box, 'small', '1 gram: ' + money(r.price_1g) + '. Change (10 g): ' + money(r.change_10g));
-    });
-    $('status').textContent = data.city + ', ' + data.price_date;
-    $('meta').textContent = +'Source: ' + "www.5paisa.com";
-  } catch (err) {
-    $('status').textContent = 'Could not get prices: ' + err.message + '. Check that the n8n workflow is listening or published.';
+
+    const rendered = renderRates(data.rates, purity);
+
+    if (!rendered) {
+
+      $('priceDate').textContent = 'No data';
+
+      throw new Error(
+        'No matching gold rates were returned.'
+      );
+
+    }
+
+    $('location').textContent =
+      (data.city || $('city').value) + ', India';
+
+    $('priceDate').textContent =
+      data.price_date || 'Date unavailable';
+
+    $('source').textContent =
+      data.source || '5paisa';
+
+    if (data.status === 'success') {
+
+      console.info(
+        'Gold price request completed.',
+        data
+      );
+
+    }
+
+  } catch (error) {
+
+    console.error('Gold rate error:', error);
+
+    $('rates').replaceChildren();
+
+    if (error.name === 'AbortError') {
+
+      showStatus(
+        'The request timed out. Please try again.',
+        'error'
+      );
+
+    } else {
+
+      showStatus(
+        'Unable to retrieve gold prices: ' +
+        error.message +
+        ' Please check your n8n workflow and try again.',
+        'error'
+      );
+
+    }
+
   } finally {
-    $('btn').disabled = false;
-    $('btn').textContent = 'Get today’s price';
+
+    clearTimeout(timeout);
+
+    button.disabled = false;
+
+    button.textContent = "Get Today's Gold Price →";
+
   }
+
 });
+
 </script>
+
 </body>
 </html>
