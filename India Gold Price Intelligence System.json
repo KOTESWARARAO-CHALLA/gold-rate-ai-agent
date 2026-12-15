@@ -1,0 +1,273 @@
+{
+  "name": "India Gold Price Intelligence System",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "gold-price-request",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "81184ebb-09d1-42a1-bccf-04f43c35ce4f",
+      "name": "Webhook",
+      "webhookId": "87d12c34-1587-4e60-8591-fe9d0ea56884"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d141598b-1163-4e4b-b296-70d6f5e2c2a1",
+              "name": "body.request",
+              "value": "={{ $json.body.request }}",
+              "type": "string"
+            },
+            {
+              "id": "07c66b16-ab2e-4801-9795-92bf5290b76c",
+              "name": "body.country",
+              "value": "={{ $json.body.country }}",
+              "type": "string"
+            },
+            {
+              "id": "878d145d-b8bb-44ca-917a-d0064b0d3f39",
+              "name": "body.city",
+              "value": "={{ $json.body.city }}",
+              "type": "string"
+            },
+            {
+              "id": "afc86247-3f3c-4f63-a1cc-9552e51a233a",
+              "name": "body.purity",
+              "value": "={{ $json.body.purity }}",
+              "type": "array"
+            },
+            {
+              "id": "94da2a5d-c6e5-4000-bc74-0e8b475db2dd",
+              "name": "body.email",
+              "value": "={{ $json.body.email }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "1033850b-13ad-4824-a8c7-74e2463d8373",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.request }}{{ $json.body.country }}{{ $json.body.city }}{{ $json.body.email }}\nPurity:{{ $json.body.purity }} .\nUse the HTTP Request tool. Report the price per 10 grams in INR.\nUse only values from the page. If missing, write \"not found\"\ngive me output in structred format like below\n{\n  \"status\": \"success\",\n  \"country\": \"India\",\n  \"city\": \"Hyderabad\",\n  \"currency\": \"INR\",\n  \"price_date\": \"DD-MM-YYYY\",\n  \"rates\": [\n    {\n      \"purity\": \"22K\",\n      \"price_1g\": \"value\",\n      \"price_10g\": \"value\",\n      \"change_10g\": \"value\"\n    }\n  ],\n  \"source_url\": \"URL\"\n}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "bbae7874-bdf3-4493-9bd7-655534b0abad",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Fetch current 22K and 24K gold prices in India from 5paisa",
+        "url": "https://www.5paisa.com/commodity-trading/gold/hyderabad",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        608,
+        208
+      ],
+      "id": "2b2c7158-0e09-44ac-9191-7511702e90f9",
+      "name": "get_5paisa_gold_price"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1072,
+        -32
+      ],
+      "id": "b2b85193-e8e9-415e-a789-54a7bc8cae05",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "let out = $input.first().json.output;\n\n// Turn text into an object\nif (typeof out === 'string') {\n  out = JSON.parse(out.replace(/```json|```/g, '').trim());\n}\nif (out.output) out = out.output;\n\n// \"1,17,800\" -> 117800, \"not found\" -> null\nconst toNumber = (v) => {\n  const s = String(v ?? '').replace('−', '-').replace(/[^\\d.-]/g, '');\n  return s === '' || isNaN(Number(s)) ? null : Number(s);\n};\n\nconst rates = (out.rates || []).map(r => ({\n  purity: r.purity,\n  price_1g: toNumber(r.price_1g),\n  price_10g: toNumber(r.price_10g),\n  change_10g: toNumber(r.change_10g)\n}));\n\nlet status = 'success';\nif (!rates.length || rates.some(r => r.price_10g === null)) status = 'incomplete';\nif (!String(out.source_url).includes('/gold/hyderabad')) status = 'wrong_source';\n\nconst data = {\n  status,\n  country: out.country,\n  city: out.city,\n  currency: out.currency,\n  price_date: out.price_date,\n  rates,\n  source_url: out.source_url\n};\n\nconst show = (v) => v === null ? 'N/A' : v.toLocaleString('en-IN');\nconst rows = rates.map(r =>\n  `<tr><td>${r.purity}</td><td>${show(r.price_1g)}</td><td>${show(r.price_10g)}</td><td>${show(r.change_10g)}</td></tr>`\n).join('');\n\nconst email_html = `<h3>Gold price in ${data.city} (${data.price_date})</h3>\n<table border=\"1\" cellpadding=\"6\">\n<tr><th>Purity</th><th>1g (INR)</th><th>10g (INR)</th><th>Change (10g)</th></tr>\n${rows}\n</table>\n<p>Source: ${data.source_url}</p>`;\n\nreturn [{ json: { data, email_html } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        0
+      ],
+      "id": "390c4684-066d-4522-b539-e14f5a03df74",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields').item.json.body.email }}",
+        "subject": "=Gold price in {{ $json.data.city }}, {{ $json.data.price_date }}.",
+        "message": "=<!DOCTYPE html>\n<html lang=\"en\">\n<body style=\"margin:0;padding:0;background-color:#f2f3f5;font-family:Arial,Helvetica,sans-serif;color:#1f2933;\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#f2f3f5;\">\n<tr><td align=\"center\" style=\"padding:24px 12px;\">\n\n  <table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"width:100%;max-width:600px;background-color:#ffffff;border:1px solid #e1e4e8;\">\n\n    <tr><td style=\"background-color:#14213d;border-bottom:4px solid #c9a227;padding:24px 32px;color:#ffffff;\">\n      <div style=\"font-size:22px;font-weight:bold;\">Gold price in {{ $json.data.city }}</div>\n      <div style=\"font-size:14px;color:#cfd6e4;padding-top:6px;\">{{ $json.data.price_date }}</div>\n    </td></tr>\n\n    <tr><td style=\"padding:28px 32px 8px;font-size:15px;line-height:1.6;\">\n      Hello,<br>Here are the gold prices you requested, in Indian rupees.\n    </td></tr>\n\n    <tr><td style=\"padding:16px 32px;\">\n      <table width=\"100%\" cellpadding=\"10\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:14px;\">\n        <tr style=\"background-color:#f7f1de;\">\n          <th align=\"left\">Purity</th>\n          <th align=\"right\">1 gram</th>\n          <th align=\"right\">10 grams</th>\n          <th align=\"right\">Change (10 g)</th>\n        </tr>\n        {{ $json.data.rates.map(r => `<tr>\n          <td style=\"border-bottom:1px solid #e1e4e8;font-weight:bold;\">${r.purity}</td>\n          <td align=\"right\" style=\"border-bottom:1px solid #e1e4e8;\">${r.price_1g === null ? 'N/A' : '₹' + r.price_1g.toLocaleString('en-IN')}</td>\n          <td align=\"right\" style=\"border-bottom:1px solid #e1e4e8;\">${r.price_10g === null ? 'N/A' : '₹' + r.price_10g.toLocaleString('en-IN')}</td>\n          <td align=\"right\" style=\"border-bottom:1px solid #e1e4e8;color:${r.change_10g > 0 ? '#1a7f37' : r.change_10g < 0 ? '#b42318' : '#1f2933'};\">${r.change_10g === null ? 'N/A' : (r.change_10g > 0 ? '+' : '') + r.change_10g.toLocaleString('en-IN')}</td>\n        </tr>`).join('') }}\n      </table>\n    </td></tr>\n\n    <tr><td align=\"center\" style=\"padding:8px 32px 28px;\">\n      <a href=\"{{ $json.data.source_url }}\" style=\"display:inline-block;background-color:#14213d;color:#ffffff;text-decoration:none;font-size:14px;font-weight:bold;padding:12px 24px;\">View live prices</a>\n    </td></tr>\n\n    <tr><td style=\"background-color:#fafbfc;border-top:1px solid #e1e4e8;padding:18px 32px;font-size:12px;line-height:1.6;color:#667085;\">\n      Source: 5paisa. Prices are indicative and may exclude GST and making charges. Please confirm with your jeweller before buying.<br>\n      You received this email because a gold price request was made with this address.\n    </td></tr>\n\n  </table>\n</td></tr>\n</table>\n</body>\n</html>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1296,
+        -32
+      ],
+      "id": "383ba1ee-c926-49b6-bc90-ac1e8241eed7",
+      "name": "Send a message",
+      "webhookId": "46bc01c2-7063-423c-a071-23dafd4af4fd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "T8ayvlartSHOw3Zf",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6.1-terra"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        320,
+        208
+      ],
+      "id": "3b389e3f-20cb-402d-b989-24ef60bca418",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_5paisa_gold_price": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "d75c7312-96ce-415f-ae14-50fed13de4b4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "02ad875d152a893e2406f921321f75ebd46fcd8c0c53b20f702f72fd12d35b33"
+  },
+  "nodeGroups": [],
+  "id": "vGSMSSN029K10e7R",
+  "tags": []
+}
