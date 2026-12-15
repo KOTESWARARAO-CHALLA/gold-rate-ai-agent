@@ -976,12 +976,17 @@ function renderRates(rates, selectedPurities) {
 
       if (Number.isFinite(number)) {
 
-        change.classList.add(
-          number > 0 ? 'change-up' :
-          number < 0 ? 'change-down' : ''
-        );
+  if (number > 0) {
 
-      }
+    change.classList.add('change-up');
+
+  } else if (number < 0) {
+
+    change.classList.add('change-down');
+
+  }
+
+}
 
     }
 
